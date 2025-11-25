@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Dual Path Mental Health Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>"Dual Mental Health Support System"</h1>
+                <div class="login-header">
+                    <p class="tagline">Your mental wellness journey starts here</p>
+                </div>
+
+                <div class="login-form">
+                    <h2>Welcome Back!</h2>
+                    <p class="login-subtitle">Sign in to continue your mental health journey</p>
+
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                    </div>
+
+                    <button class="btn login-btn" id="loginSubmit">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#" id="showSignup">Sign up here</a></p>
+                    </div>
+                </div>
+
+                <div class="emergency-access">
+                    <button class="emergency-btn" id="loginEmergencyBtn">
+                        <i class="fas fa-phone-alt"></i> Emergency Contacts
+                    </button>
+                </div>
+
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="hi">हिन्दी</button>
+                    <button class="lang-btn" data-lang="mr">मराठी</button>
+                    <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="container hidden" id="mainApp">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="mickey-face">
+                        <div class="face-circle">
+                            <div class="eye left-eye"></div>
+                            <div class="eye right-eye"></div>
+                            <div class="smile"></div>
+                        </div>
+                    </div>
+                    <h1>MindCare Support System</h1>
+                </div>
+                <p class="tagline">Your journey to wellness starts here</p>
+                <div class="user-info hidden" id="userInfo">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="userName">User</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Dashboard -->
+            <section class="dashboard hidden" id="dashboard">
+                <div class="card">
+                    <div class="mickey-header">
+                        <div class="mickey-icon">
+                            <i class="fas fa-hat-cowboy"></i>
+                        </div>
+                        <h2>Welcome, <span id="dashboardUserName">User</span>!</h2>
+                    </div>
+                    <p class="subtitle">How would you like to get support today?</p>
+
+                    <div class="emergency-section">
+                        <div class="emergency-icon">
+                            <i class="fas fa-first-aid"></i>
+                        </div>
+                        <h3>Urgent Support Available</h3>
+                        <p>If you're experiencing a crisis, immediate help is available</p>
+                        <button class="emergency-btn" id="dashboardEmergencyBtn">
+                            <i class="fas fa-phone-alt"></i> Emergency Contacts
+                        </button>
+                    </div>
+
+                    <div class="path-options">
+                        <div class="path-card ai" id="aiPathBtn">
+                            <div class="path-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>AI Support Path</h3>
+                            <p>Chat with our AI assistant for immediate emotional support, coping strategies, and
+                                mindfulness exercises.</p>
+                            <div class="mickey-badge">Available 24/7</div>
+                        </div>
+
+                        <div class="path-card doctor" id="doctorPathBtn">
+                            <div class="path-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>Doctor Path</h3>
+                            <p>Connect with licensed mental health professionals for personalized consultations and
+                                treatment plans.</p>
+                            <div class="mickey-badge">Professional Help 👨‍⚕️</div>
+                        </div>
+                    </div>
+
+                    <button class="btn back-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Log Out
+                    </button>
+                </div>
+            </section>
+
+            <!-- AI Path -->
+            <section class="ai-path hidden" id="aiPath">
+                <div class="ai-chat-container">
+                    <div class="chat-header">
+                        <div class="chat-title">
+                            <div class="mickey-avatar">
+                                <div class="mickey-face small">
+                                    <div class="face-circle">
+                                        <div class="eye left-eye"></div>
+                                        <div class="eye right-eye"></div>
+                                        <div class="smile"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-info">
+                                <h3>AI Assistant</h3>
+                                <span class="status-indicator online">Online - Ready to help!</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="action-btn" id="clearChat">
+                                <i class="fas fa-trash"></i> Clear Chat
+                            </button>
+                            <button class="action-btn" id="exportChat">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-content">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot welcome-message">
+                                <div class="message-avatar">
+                                    <div class="mickey-face small">
+                                        <div class="face-circle">
+                                            <div class="eye left-eye"></div>
+                                            <div class="eye right-eye"></div>
+                                            <div class="smile"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-text">
+                                        <strong>Hello! I'm your AI Assistant!</strong><br><br>
+                                        I'm here to provide emotional support and mental health guidance!<br><br>
+                                        I can help you with:
+                                        <ul>
+                                            <li>🎭 Managing anxiety and stress</li>
+                                            <li>🌧️ Coping with depression</li>
+                                            <li>🧘 Mindfulness and relaxation techniques</li>
+                                            <li>💪 Building healthy habits</li>
+                                            <li>😊 Understanding your emotions</li>
+                                        </ul>
+                                        <span class="mickey-question">How are you feeling today?</span>
+                                    </div>
+                                    <div class="message-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-suggestions" id="quickSuggestions">
+                            <div class="suggestion-chip" data-question="I'm feeling anxious today">
+                                <span class="emoji">😰</span> Feeling Anxious
+                            </div>
+                            <div class="suggestion-chip" data-question="I'm having trouble sleeping">
+                                <span class="emoji">😴</span> Sleep Issues
+                            </div>
+                            <div class="suggestion-chip" data-question="I'm feeling sad and unmotivated">
+                                <span class="emoji">😔</span> Feeling Down
+                            </div>
+                            <div class="suggestion-chip" data-question="Can you help me with stress management?">
+                                <span class="emoji">🧘</span> Stress Help
+                            </div>
+                        </div>
+
+                        <div class="chat-input-container">
+                            <div class="input-wrapper">
+                                <input type="text" id="userInput"
+                                    placeholder="Type your message here... (Press Enter to send)" autocomplete="off">
+                                <button id="sendMessage" class="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="input-actions">
+                                <button class="microphone-btn" id="voiceInput">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button class="mood-btn" id="moodSelector">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn back-btn" id="backToDashboardFromAI">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+            </section>
+
+            <!-- Doctor Path -->
+            <section class="doctor-path hidden" id="doctorPath">
+                <div class="card">
+                    <div class="mickey-header">
+                        <div class="mickey-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h2>Professional Mental Health Support</h2>
+                    </div>
+                    <p class="subtitle">Connect with our licensed mental health professionals</p>
+
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" id="viewDoctorsBtn">View Doctors</button>
+                        <button class="toggle-btn" id="viewRecordsBtn">My Bookings</button>
+                    </div>
+
+                    <!-- Doctors View -->
+                    <div class="doctors-view" id="doctorsView">
+                        <div class="doctor-options">
+                            <div class="doctor-card">
+                                <div class="doctor-image">
+                                    <div class="mickey-avatar doctor">
+                                        <div class="mickey-face">
+                                            <div class="face-circle">
+                                                <div class="eye left-eye"></div>
+                                                <div class="eye right-eye"></div>
+                                                <div class="smile"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Dr. Sarah Johnson</h3>
+                                <p class="doctor-specialty">Clinical Psychologist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.8</span>
+                                </div>
+                                <span class="availability available">Available Today</span>
+                                <button class="btn book-btn" data-doctor="Dr. Sarah Johnson">Book Session</button>
+                            </div>
+
+                            <div class="doctor-card">
+                                <div class="doctor-image">
+                                    <div class="mickey-avatar doctor">
+                                        <div class="mickey-face">
+                                            <div class="face-circle">
+                                                <div class="eye left-eye"></div>
+                                                <div class="eye right-eye"></div>
+                                                <div class="smile"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Dr. Michael Chen</h3>
+                                <p class="doctor-specialty">Psychiatrist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0</span>
+                                </div>
+                                <span class="availability available">Available Tomorrow</span>
+                                <button class="btn book-btn" data-doctor="Dr. Michael Chen">Book Session</button>
+                            </div>
+
+                            <div class="doctor-card">
+                                <div class="doctor-image">
+                                    <div class="mickey-avatar doctor">
+                                        <div class="mickey-face">
+                                            <div class="face-circle">
+                                                <div class="eye left-eye"></div>
+                                                <div class="eye right-eye"></div>
+                                                <div class="smile"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h3>Dr. Emily Rodriguez</h3>
+                                <p class="doctor-specialty">Therapist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9</span>
+                                </div>
+                                <!-- <span class="availability available">Available This Week</span> -->
+                                <!-- In each doctor card, update the availability span -->
+                                <span class="availability available" id="availability-${doctorName}">Available Today</span>
+                                <button class="btn book-btn" data-doctor="Dr. Emily Rodriguez">Book Session</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Records View -->
+                    <div class="booking-records hidden" id="bookingRecords">
+                        <h3>Your Booking Records</h3>
+                        <div class="records-table-container">
+                            <table class="records-table" id="recordsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor</th>
+                                        <th>Patient Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>RegisterNo</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recordsTableBody">
+                                    <!-- Records will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="no-records" id="noRecords">
+                            <i class="fas fa-calendar-times"></i>
+                            <p>No booking records found. Book your first appointment to get started.</p>
+                        </div>
+                    </div>
+
+                    <!-- Patient Information Form -->
+                    <div class="booking-form hidden" id="patientInfoForm">
+                        <h3>Patient Information</h3>
+
+                        <div class="form-group">
+                            <label for="patientName">Full Name *</label>
+                            <input type="text" id="patientName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address *</label>
+                            <input type="email" id="patientEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number *</label>
+                            <input type="tel" id="patientPhone" placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientDOB">Date of Birth *</label>
+                            <input type="date" id="patientDOB" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientGender">Gender</label>
+                            <select id="patientGender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-binary</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientAddress">Address</label>
+                            <textarea id="patientAddress" placeholder="Enter your address" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergencyContact">Emergency Contact</label>
+                            <input type="text" id="emergencyContact" placeholder="Name and phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="medicalHistory">Medical History (Optional)</label>
+                            <textarea id="medicalHistory"
+                                placeholder="Any relevant medical history, current medications, or allergies"
+                                rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="concernDescription">Brief Description of Concern *</label>
+                            <textarea id="concernDescription"
+                                placeholder="Please describe what brings you to seek help today" rows="4"
+                                required></textarea>
+                        </div>
+
+                        <button class="btn" id="submitPatientInfo">Submit Information</button>
+                        <button class="btn back-btn" id="backToDoctorSelection">
+                            <i class="fas fa-arrow-left"></i> Back to Doctor Selection
+                        </button>
+                    </div>
+
+                    <!-- Appointment Scheduling Form -->
+                    <div class="booking-form hidden" id="appointmentForm">
+                        <h3>Schedule a Consultation with <span id="selectedDoctorName">Dr. Name</span></h3>
+
+                        <div class="form-group">
+                            <label for="consultationType">Consultation Type</label>
+                            <select id="consultationType">
+                                <option value="online">Online Video Session</option>
+                                <option value="phone">Phone Consultation</option>
+                                <option value="in-person">In-Person Visit</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredDate">Preferred Date *</label>
+                            <input type="date" id="preferredDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredTime">Preferred Time *</label>
+                            <input type="time" id="preferredTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentNotes">Additional Notes (Optional)</label>
+                            <textarea id="appointmentNotes"
+                                placeholder="Any specific concerns or questions for the doctor" rows="3"></textarea>
+                        </div>
+
+                        <button class="btn" id="requestAppointment">Request Appointment</button>
+                        <button class="btn back-btn" id="backToPatientInfo">
+                            <i class="fas fa-arrow-left"></i> Back to Patient Info
+                        </button>
+                    </div>
+
+                    <button class="btn back-btn" id="backToDashboardFromDoctor">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p>MindCare Mental Health Support System &copy; 2023 | All rights reserved</p>
+                <p>If you're in crisis, please call the National Suicide Prevention Lifeline at 1-800-273-8255</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Emergency Contacts Modal -->
+    <div class="modal hidden" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="emergency-icon">
+                    <i class="fas fa-first-aid"></i>
+                </div>
+                <h2>Emergency Contacts</h2>
+                <button class="modal-close" id="closeEmergencyModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="emergency-contacts">
+                <div class="emergency-contact">
+                    <h3>National Suicide Prevention Lifeline</h3>
+                    <p>1-800-273-8255</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>Crisis Text Line</h3>
+                    <p>Text HOME to 741741</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>Emergency Services</h3>
+                    <p>911</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>Substance Abuse Helpline</h3>
+                    <p>1-800-662-4357</p>
+                </div>
+            </div>
+            <button class="btn" id="closeEmergencyModalBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Voice Recognition Status -->
+    <div class="voice-status hidden" id="voiceStatus">
+        <div class="voice-status-content">
+            <i class="fas fa-microphone"></i>
+            <span>Listening... Speak now</span>
+            <div class="voice-animation">
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification hidden" id="notification">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <span id="notificationMessage"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
